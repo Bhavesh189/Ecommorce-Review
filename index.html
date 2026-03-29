@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Review Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SINGLE BUTTON ONLY -->
+    <button id="openModal" class="add-btn">+ Add Product Platform</button>
+
+    <!-- MODAL -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <h2>Add Product Platform</h2>
+
+            <input type="text" id="productInput" placeholder="Product Name">
+            <input type="text" id="platformInput" placeholder="Platform (Amazon / Flipkart)">
+
+            <div class="modal-actions">
+                <button id="addProductBtn">Add</button>
+                <button type="button" id="closeModal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <h1>Review Analytics Dashboard</h1>
+        <p>Track all your customer feedback in one place</p>
+    </header>
+
+    <!-- Summary -->
+    <div class="summary">
+        <div class="card positive">
+            <h2 id="positivePercent">0%</h2>
+            <p>Positive</p>
+        </div>
+        <div class="card average">
+            <h2 id="averagePercent">0%</h2>
+            <p>Average</p>
+        </div>
+        <div class="card negative">
+            <h2 id="negativePercent">0%</h2>
+            <p>Negative</p>
+        </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="dashboard-grid">
+        <div class="chart-container">
+            <h3 class="chart-title">Review Distribution</h3>
+            <canvas id="reviewChart"></canvas>
+        </div>
+
+        <div class="section">
+            <h2>AI Summary</h2>
+            <p id="aiSummary"></p>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search reviews...">
+    </div>
+
+    <!-- Filter -->
+    <div class="filter">
+        <select id="ratingFilter">
+            <option value="5">⭐ 5 Star</option>
+            <option value="4">⭐ 4 Star</option>
+            <option value="3">⭐ 3 Star</option>
+            <option value="2">⭐ 2 Star</option>
+            <option value="1">⭐ 1 Star</option>
+        </select>
+    </div>
+
+    <!-- Reviews -->
+    <div id="reviewsContainer"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
